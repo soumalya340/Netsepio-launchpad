@@ -1,26 +1,81 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #1e3a8a;
+  --foreground: #ffffff;
+}
+
+/* Apply Edu NSW ACT Cursive font globally */
+* {
+  font-family: "Edu NSW ACT Cursive", cursive !important;
+  font-optical-sizing: auto;
+  font-style: normal;
+}
+
+/* Override font for navbar - use original font */
+nav, nav * {
+  font-family: Arial, Helvetica, sans-serif !important;
+}
+
+/* Override input text color to be black */
+input, textarea, select {
+  color: #000000 !important;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: "Edu NSW ACT Cursive", cursive;
+  --font-mono: "Edu NSW ACT Cursive", cursive;
+  
+  /* Star Border Animations */
+  --animate-star-movement-bottom: star-movement-bottom linear infinite alternate;
+  --animate-star-movement-top: star-movement-top linear infinite alternate;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #1e3a8a;
+    --foreground: #ffffff;
   }
 }
 
-body {
-  background: var(--background);
+html, body {
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(to bottom right, #1e3a8a, #7c3aed, #3730a3);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Edu NSW ACT Cursive", cursive;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+  min-height: 100vh;
+}
+
+body {
+  background: linear-gradient(to bottom right, #1e3a8a, #7c3aed, #3730a3);
+  min-height: 100vh;
+}
+
+/* Star Border Keyframes */
+@keyframes star-movement-bottom {
+  0% {
+    transform: translate(0%, 0%);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-100%, 0%);
+    opacity: 0;
+  }
+}
+
+@keyframes star-movement-top {
+  0% {
+    transform: translate(0%, 0%);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(100%, 0%);
+    opacity: 0;
+  }
 }
