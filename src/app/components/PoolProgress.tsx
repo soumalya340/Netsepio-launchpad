@@ -35,7 +35,7 @@ export default function PoolProgress() {
       let poolPublicKey: PublicKey;
       try {
         poolPublicKey = new PublicKey(poolAddress);
-      } catch (pubkeyError) {
+      } catch {
         throw new Error("Invalid pool address format. Please check and try again.");
       }
 
@@ -49,7 +49,7 @@ export default function PoolProgress() {
       // Test connection first
       try {
         await connection.getSlot();
-      } catch (connectionError) {
+      } catch {
         throw new Error("Failed to connect to Solana network. Please try again later.");
       }
 

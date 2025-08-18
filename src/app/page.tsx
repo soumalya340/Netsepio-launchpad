@@ -168,7 +168,7 @@ export default function Home() {
                   </div>
                   <h3 className="text-2xl font-semibold text-white mb-6">Monitor Progress</h3>
                   <p className="text-blue-100 text-lg leading-relaxed">
-                    Track your pool's performance with real-time analytics and progress indicators
+                    Track your pool&apos;s performance with real-time analytics and progress indicators
                   </p>
                 </div>
                 <div className="text-center">

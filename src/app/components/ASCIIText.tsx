@@ -1,3 +1,4 @@
+/* eslint-disable */
 "use client";
 
 import { useRef, useEffect } from 'react';
@@ -44,14 +45,31 @@ void main() {
 }
 `;
 
-Math.map = function (n, start, stop, start2, stop2) {
+const mapValue = function (n: number, start: number, stop: number, start2: number, stop2: number): number {
   return ((n - start) / (stop - start)) * (stop2 - start2) + start2;
 };
 
 const PX_RATIO = typeof window !== 'undefined' ? window.devicePixelRatio : 1;
 
 class AsciiFilter {
-  constructor(renderer, { fontSize, fontFamily, charset, invert } = {}) {
+  renderer: any;
+  domElement: HTMLDivElement;
+  pre: HTMLPreElement;
+  canvas: HTMLCanvasElement;
+  context: CanvasRenderingContext2D;
+  deg: number;
+  invert: boolean;
+  fontSize: number;
+  fontFamily: string;
+  charset: string;
+  width!: number;
+  height!: number;
+  center!: { x: number; y: number };
+  mouse!: { x: number; y: number };
+  cols!: number;
+  rows!: number;
+
+  constructor(renderer: any, { fontSize, fontFamily, charset, invert }: { fontSize?: number, fontFamily?: string, charset?: string, invert?: boolean } = {}) {
     this.renderer = renderer;
     this.domElement = document.createElement('div');
     this.domElement.style.position = 'absolute';
@@ -64,7 +82,7 @@ class AsciiFilter {
     this.domElement.appendChild(this.pre);
 
     this.canvas = document.createElement('canvas');
-    this.context = this.canvas.getContext('2d');
+    this.context = this.canvas.getContext('2d')!;
     this.domElement.appendChild(this.canvas);
 
     this.deg = 0;
@@ -75,16 +93,16 @@ class AsciiFilter {
       charset ??
       " .'`^\",:;Il!i~+_-?][}{1)(|/tfjrxnuvczXYUJCLQ0OZmwqpdbkhao*#MW&8%B@$";
 
-    this.context.webkitImageSmoothingEnabled = false;
-    this.context.mozImageSmoothingEnabled = false;
-    this.context.msImageSmoothingEnabled = false;
+    (this.context as any).webkitImageSmoothingEnabled = false;
+    (this.context as any).mozImageSmoothingEnabled = false;
+    (this.context as any).msImageSmoothingEnabled = false;
     this.context.imageSmoothingEnabled = false;
 
     this.onMouseMove = this.onMouseMove.bind(this);
     document.addEventListener('mousemove', this.onMouseMove);
   }
 
-  setSize(width, height) {
+  setSize(width: number, height: number) {
     this.width = width;
     this.height = height;
     this.renderer.setSize(width, height);
@@ -119,7 +137,7 @@ class AsciiFilter {
     this.pre.style.mixBlendMode = 'difference';
   }
 
-  render(scene, camera) {
+  render(scene: any, camera: any) {
     this.renderer.render(scene, camera);
 
     const w = this.canvas.width;
@@ -133,7 +151,7 @@ class AsciiFilter {
     this.hue();
   }
 
-  onMouseMove(e) {
+  onMouseMove(e: MouseEvent) {
     this.mouse = { x: e.clientX * PX_RATIO, y: e.clientY * PX_RATIO };
   }
 
@@ -151,7 +169,7 @@ class AsciiFilter {
     this.domElement.style.filter = `hue-rotate(${this.deg.toFixed(1)}deg)`;
   }
 
-  asciify(ctx, w, h) {
+  asciify(ctx: CanvasRenderingContext2D, w: number, h: number) {
     if (w && h) {
       const imgData = ctx.getImageData(0, 0, w, h).data;
       let str = '';
@@ -170,7 +188,7 @@ class AsciiFilter {
             continue;
           }
 
-          let gray = (0.3 * r + 0.6 * g + 0.1 * b) / 255;
+          const gray = (0.3 * r + 0.6 * g + 0.1 * b) / 255;
           let idx = Math.floor((1 - gray) * (this.charset.length - 1));
           if (this.invert) idx = this.charset.length - idx - 1;
           str += this.charset[idx];
@@ -187,9 +205,17 @@ class AsciiFilter {
 }
 
 class CanvasTxt {
-  constructor(txt, { fontSize = 200, fontFamily = 'Arial', color = '#fdf9f3' } = {}) {
+  canvas: HTMLCanvasElement;
+  context: CanvasRenderingContext2D;
+  txt: string;
+  fontSize: number;
+  fontFamily: string;
+  color: string;
+  font: string;
+
+  constructor(txt: string, { fontSize = 200, fontFamily = 'Arial', color = '#fdf9f3' }: { fontSize?: number, fontFamily?: string, color?: string } = {}) {
     this.canvas = document.createElement('canvas');
-    this.context = this.canvas.getContext('2d');
+    this.context = this.canvas.getContext('2d')!;
     this.txt = txt;
     this.fontSize = fontSize;
     this.fontFamily = fontFamily;
@@ -235,11 +261,33 @@ class CanvasTxt {
 }
 
 class CanvAscii {
+  textString: any;
+  asciiFontSize: any;
+  textFontSize: any;
+  textColor: any;
+  planeBaseHeight: any;
+  container: any;
+  width: any;
+  height: any;
+  enableWaves: any;
+  camera: any;
+  scene: any;
+  mouse: any;
+  textCanvas: any;
+  texture: any;
+  geometry: any;
+  material: any;
+  mesh: any;
+  renderer: any;
+  filter: any;
+  center: any;
+  animationFrameId: any;
+
   constructor(
-    { text, asciiFontSize, textFontSize, textColor, planeBaseHeight, enableWaves },
-    containerElem,
-    width,
-    height
+    { text, asciiFontSize, textFontSize, textColor, planeBaseHeight, enableWaves }: any,
+    containerElem: any,
+    width: any,
+    height: any
   ) {
     this.textString = text;
     this.asciiFontSize = asciiFontSize;
@@ -315,7 +363,7 @@ class CanvAscii {
     this.container.addEventListener('touchmove', this.onMouseMove);
   }
 
-  setSize(w, h) {
+  setSize(w: any, h: any) {
     this.width = w;
     this.height = h;
 
@@ -331,7 +379,7 @@ class CanvAscii {
     this.animate();
   }
 
-  onMouseMove(evt) {
+  onMouseMove(evt: any) {
     const e = evt.touches ? evt.touches[0] : evt;
     const bounds = this.container.getBoundingClientRect();
     const x = e.clientX - bounds.left;
@@ -360,15 +408,15 @@ class CanvAscii {
   }
 
   updateRotation() {
-    const x = Math.map(this.mouse.y, 0, this.height, 0.5, -0.5);
-    const y = Math.map(this.mouse.x, 0, this.width, -0.5, 0.5);
+    const x = mapValue(this.mouse.y, 0, this.height, 0.5, -0.5);
+    const y = mapValue(this.mouse.x, 0, this.width, -0.5, 0.5);
 
     this.mesh.rotation.x += (x - this.mesh.rotation.x) * 0.05;
     this.mesh.rotation.y += (y - this.mesh.rotation.y) * 0.05;
   }
 
   clear() {
-    this.scene.traverse((obj) => {
+    this.scene.traverse((obj: any) => {
       if (
         obj.isMesh &&
         typeof obj.material === 'object' &&
@@ -406,8 +454,8 @@ export default function ASCIIText({
   planeBaseHeight = 8,
   enableWaves = true
 }) {
-  const containerRef = useRef(null);
-  const asciiRef = useRef(null);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const asciiRef = useRef<any>(null);
 
   useEffect(() => {
     if (!containerRef.current) return;

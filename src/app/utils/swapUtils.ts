@@ -1,8 +1,7 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import {
   Connection,
   PublicKey,
-  sendAndConfirmTransaction,
-  Transaction,
 } from "@solana/web3.js";
 import { DynamicBondingCurveClient } from "@meteora-ag/dynamic-bonding-curve-sdk";
 import { BN } from "bn.js";
@@ -12,7 +11,7 @@ export interface SwapParams {
   amountIn: number;
   minimumAmountOut?: number;
   swapBaseForQuote: boolean;
-  wallet: any; // Wallet adapter wallet
+  wallet: unknown; // Wallet adapter wallet
   connection: Connection;
 }
 
@@ -44,7 +43,7 @@ export async function executeSwap(params: SwapParams): Promise<SwapResult> {
   try {
     console.log("Executing swap with params:", params);
 
-    if (!params.wallet || !params.wallet.publicKey) {
+    if (!params.wallet || !(params.wallet as any).publicKey) {
       throw new Error("Wallet not connected");
     }
 
@@ -67,24 +66,24 @@ export async function executeSwap(params: SwapParams): Promise<SwapResult> {
 
     // Create swap transaction
     const transaction = await client.pool.swap({
-      owner: params.wallet.publicKey,
+      owner: (params.wallet as any).publicKey,
       amountIn: amountInBN,
       minimumAmountOut: minimumAmountOutBN,
       swapBaseForQuote: params.swapBaseForQuote,
       pool: poolPublicKey,
       referralTokenAccount: null,
-      payer: params.wallet.publicKey,
+      payer: (params.wallet as any).publicKey,
     });
 
     // Get the latest blockhash
     const { blockhash } = await params.connection.getLatestBlockhash("confirmed");
     transaction.recentBlockhash = blockhash;
-    transaction.feePayer = params.wallet.publicKey;
+    transaction.feePayer = (params.wallet as any).publicKey;
 
     console.log("Signing transaction...");
 
     // Sign the transaction using wallet adapter
-    const signedTransaction = await params.wallet.signTransaction(transaction);
+    const signedTransaction = await (params.wallet as any).signTransaction(transaction);
 
     console.log("Sending transaction...");
 
@@ -142,8 +141,7 @@ export async function getPoolsByConfig(
 export async function estimateSwapOutput(
   poolAddress: string,
   amountIn: number,
-  swapBaseForQuote: boolean,
-  connection?: Connection
+  swapBaseForQuote: boolean
 ): Promise<number> {
   try {
     // This is a simplified estimation - in a real implementation,

@@ -1,13 +1,14 @@
 import React from "react";
 
 interface StarBorderProps {
-  as?: keyof JSX.IntrinsicElements;
+  as?: keyof React.JSX.IntrinsicElements;
   className?: string;
   color?: string;
   speed?: string;
   thickness?: number;
   children: React.ReactNode;
-  [key: string]: any;
+  style?: React.CSSProperties;
+  [key: string]: unknown;
 }
 
 const StarBorder: React.FC<StarBorderProps> = ({
@@ -24,7 +25,7 @@ const StarBorder: React.FC<StarBorderProps> = ({
       className={`relative inline-block overflow-hidden rounded-[20px] ${className}`}
       style={{
         padding: `${thickness}px 0`,
-        ...rest.style,
+        ...(rest.style as React.CSSProperties || {}),
       }}
       {...rest}
     >

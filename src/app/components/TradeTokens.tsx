@@ -1,9 +1,10 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
 import { useState, useEffect } from "react";
 import { useWallet } from "@solana/wallet-adapter-react";
 import { WalletMultiButton } from "@solana/wallet-adapter-react-ui";
-import { executeSwap, createConnection, estimateSwapOutput, getPoolsByConfig } from "../utils/swapUtils";
+import { executeSwap, createConnection } from "../utils/swapUtils";
 import { getWalletBalances, WalletBalances } from "../utils/walletUtils";
 
 export default function TradeTokens() {
@@ -17,7 +18,7 @@ export default function TradeTokens() {
   });
   const [isLoading, setIsLoading] = useState(false);
   const [swapDirection, setSwapDirection] = useState<"buy" | "sell">("buy");
-  const [swapResult, setSwapResult] = useState<any>(null);
+  const [swapResult, setSwapResult] = useState<unknown>(null);
   const [error, setError] = useState<string | null>(null);
   const [walletBalances, setWalletBalances] = useState<WalletBalances | null>(null);
   const [isLoadingBalances, setIsLoadingBalances] = useState(false);
@@ -196,7 +197,7 @@ export default function TradeTokens() {
         </div>
       )}
 
-      {swapResult && (
+      {!!swapResult && (
         <div className="mb-6 p-6 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-xl">
           <div className="text-center mb-4">
             <div className="text-4xl mb-2">🎉</div>
@@ -212,12 +213,12 @@ export default function TradeTokens() {
             <div className="flex justify-between text-sm">
               <span className="text-green-700 dark:text-green-300">Transaction:</span>
               <span className="font-mono text-green-800 dark:text-green-200 text-xs">
-                {swapResult.signature?.slice(0, 8)}...{swapResult.signature?.slice(-8)}
+                {(swapResult as any).signature?.slice(0, 8)}...{(swapResult as any).signature?.slice(-8)}
               </span>
             </div>
-            {swapResult.explorerUrl && (
+            {(swapResult as any).explorerUrl && (
               <a
-                href={swapResult.explorerUrl}
+                href={(swapResult as any).explorerUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="block w-full text-center bg-green-600 text-white py-2 px-4 rounded-lg hover:bg-green-700 transition-colors mt-4"
